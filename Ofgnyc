@@ -1,0 +1,494 @@
+
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Origami for Good NYC</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- DESIGN SYSTEM & CSS VARIABLES --- */
+        :root {
+            --bg-color: #faf9f6;       /* Soft, eco-conscious warm white */
+            --text-dark: #1e293b;      /* Deep slate for crisp readability */
+            --text-light: #64748b;     /* Muted slate for secondary text */
+            --primary: #f07167;        /* Vibrant soft coral for CTAs */
+            --primary-hover: #df5a50;
+            --secondary: #00afb9;      /* Fresh mint/teal for accents */
+            --accent-bg: #fdf0ed;      /* Ultra-light coral for section tinting */
+            --white: #ffffff;
+            --max-width: 1100px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        /* --- GLOBAL UTILITIES --- */
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.6rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--secondary);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto 3rem auto;
+            font-size: 1.1rem;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: rgba(250, 249, 246, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            backdrop-filter: blur(8px);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.3rem;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, var(--bg-color) 0%, var(--accent-bg) 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            max-width: 850px;
+            margin: 0 auto 1.5rem auto;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            max-width: 650px;
+            margin: 0 auto 2.5rem auto;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        /* --- STATS SECTION --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+            background: var(--white);
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            margin-top: -3rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .stat-card h3 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        /* --- ABOUT & PILLARS --- */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .pillar-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.02);
+            border-top: 4px solid var(--primary);
+        }
+
+        .pillar-card:nth-child(2) { border-top-color: var(--secondary); }
+        .pillar-card:nth-child(3) { border-top-color: #ffb703; }
+
+        .pillar-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .pillar-card p {
+            color: var(--text-light);
+        }
+
+        /* --- TABLE SECTION (GET INVOLVED) --- */
+        .table-section {
+            background-color: var(--accent-bg);
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        th {
+            background-color: rgba(0, 0, 0, 0.02);
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        /* --- BLOCKQUOTE SPOTLIGHT --- */
+        .spotlight-box {
+            background: var(--white);
+            border-left: 5px solid var(--secondary);
+            padding: 2rem;
+            border-radius: 0 16px 16px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            margin: 4rem auto 0 auto;
+            max-width: 800px;
+        }
+
+        blockquote {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .quote-author {
+            margin-top: 1rem;
+            display: block;
+            font-size: 0.95rem;
+            color: var(--text-light);
+            font-style: normal;
+            font-weight: 700;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--white);
+            padding: 4rem 0 2rem 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo span { color: var(--primary); }
+
+        .footer-p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .newsletter-form input {
+            padding: 0.75rem 1rem;
+            border-radius: 50px;
+            border: none;
+            flex-grow: 1;
+            font-family: inherit;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            border-top: 1px solid #334155;
+            padding-top: 2rem;
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 768px) {
+            .nav-links { display: none; } /* Simplified for code blueprint size */
+            .hero h1 { font-size: 2.3rem; }
+            .hero p { font-size: 1.1rem; }
+            .hero-btns { flex-direction: column; align-items: center; }
+            .btn { width: 100%; max-width: 300px; }
+            th, td { padding: 1rem; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 22 22 2 12 12 2 22Z"/></svg>
+                origami for good <span>nyc</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#get-involved">Get Involved</a></li>
+                <li><a href="#">Find a Chapter</a></li>
+                <li><a href="#">Request Origami</a></li>
+                <li><a href="#" class="btn btn-primary" style="color: white; padding: 0.6rem 1.2rem;">Volunteer Now</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Transforming Recycled Paper into NYC Art, Joy, and Connection.</h1>
+            <p>A youth-driven local chapter spreading mental wellness, sustainability, and cultural appreciation across the five boroughs—one fold at a time.</p>
+            <div class="hero-btns">
+                <a href="#get-involved" class="btn btn-primary">Start folding with us</a>
+                <a href="#" class="btn btn-secondary">Request a Local Workshop</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>2,500+</h3>
+                <p>Volunteers across NYC</p>
+            </div>
+            <div class="stat-card">
+                <h3>45+</h3>
+                <p>High School & College Chapters</p>
+            </div>
+            <div class="stat-card">
+                <h3>50,000+</h3>
+                <p>Origami Pieces Gifted</p>
+            </div>
+            <div class="stat-card">
+                <h3>100%</h3>
+                <p>Recycled or Discarded Paper</p>
+            </div>
+        </div>
+    </div>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Creative. Youthful. Eco-friendly.</h2>
+            <p class="section-subtitle">We bring the ancient Japanese art of origami to New York’s hospitals, nursing homes, shelters, and public schools. By turning discarded paper into vibrant AAPI art, we champion community connection.</p>
+            
+            <div class="pillars-grid">
+                <div class="pillar-card">
+                    <h3>🌿 Eco-Conscious</h3>
+                    <p>Educating city youth on wildlife and conservation efforts by folding paper animals entirely out of upcycled NYC materials.</p>
+                </div>
+                <div class="pillar-card">
+                    <h3>🏥 Community Healing</h3>
+                    <p>Partnering with local care centers to bring colorful comfort, physical therapeutic touch, and joy to patients and seniors.</p>
+                </div>
+                <div class="pillar-card">
+                    <h3>🗽 Youth Leadership</h3>
+                    <p>Empowering NYC students to lead their own local branches and earn certified Presidential Volunteer Service Hours (PVSA).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="get-involved" class="table-section">
+        <div class="container">
+            <h2 class="section-title">How to Get Involved</h2>
+            <p class="section-subtitle">Whether you're a seasoned folder or picking up a sheet of paper for the first time, there's a spot for you in our city collective.</p>
+            
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Pathway</th>
+                            <th>What It Looks Like</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Individual Volunteer</strong></td>
+                            <td>Fold from home, school, or a cafe and drop off or mail your art to our NYC network.</td>
+                            <td><a href="#" class="btn btn-secondary" style="padding: 0.4rem 1rem; font-size: 0.85rem;">Register to Fold</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Start a Chapter</strong></td>
+                            <td>Bring Origami for Good to your NYC high school, university, or community hub.</td>
+                            <td><a href="#" class="btn btn-secondary" style="padding: 0.4rem 1rem; font-size: 0.85rem;">Apply for Chapter</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Host a Workshop</strong></td>
+                            <td>We bring materials, paper, and instructors to your local center, library, or public park.</td>
+                            <td><a href="#" class="btn btn-secondary" style="padding: 0.4rem 1rem; font-size: 0.85rem;">Book a Workshop</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="spotlight-box">
+                <blockquote>
+                    "A young patient at a Manhattan children's hospital hadn't smiled in days—until a volunteer handed her a perfectly folded, bright yellow origami crane. Small folds create massive ripples across this city."
+                    <span class="quote-author">— NYC Hospital Partner Coordinator</span>
+                </blockquote>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <div class="footer-logo">origami for good <span>nyc</span></div>
+                <p class="footer-p">Spreading art, cultural heritage, and ecological consciousness across the 5 boroughs.</p>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 1rem;">Stay in the Loop</h4>
+                <p class="footer-p">Subscribe to our newsletter for local meetup locations and park pop-up workshops!</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Welcome to the fold! 🕊️');">
+                    <input type="email" placeholder="Enter email address" required>
+                    <button type="submit" class="btn btn-primary" style="padding: 0.75rem 1.2rem;">Join</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Origami for Good NYC. Proud local chapter of Origami for Good, a global 501(c)(3) nonprofit organization.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
+
+```
